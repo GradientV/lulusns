@@ -1,0 +1,25 @@
+{
+  "name": "lulusns",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website for Lulu's Nails & Spa, a nail salon at 71-03 Metropolitan Avenue in Middle Village, Queens, open since 2023. Built and maintained by GradientV.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "photos": "node --experimental-strip-types --no-warnings scripts/photos.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.0"
+  }
+}
