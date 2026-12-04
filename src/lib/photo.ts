@@ -1,8 +1,9 @@
 import { esc } from './html.ts'
+import type { Lang, Text } from './i18n.ts'
 
 export interface Photo {
   /** What's in the photo. In "Our work" it's also the caption, and what "Book this look" sends. */
-  alt: string
+  alt: Text
   /** Width ÷ height, as cropped by scripts/photos.ts. The space is reserved before it loads. */
   ratio: number
   /** Widths saved in public/images, smallest first. */
@@ -17,7 +18,7 @@ export interface Photo {
  * One of the salon's photos, cropped by scripts/photos.ts and saved in public/images as
  * `${name}-${width}.jpg` for each of `widths`.
  */
-export function local(name: string, options: { alt: string; ratio: number; widths: readonly number[]; source: string }): Photo {
+export function local(name: string, options: { alt: Text; ratio: number; widths: readonly number[]; source: string }): Photo {
   const { widths } = options
   return {
     ...options,
@@ -29,6 +30,8 @@ export function local(name: string, options: { alt: string; ratio: number; width
 export const largest = (photo: Photo) => photo.url(photo.widths[photo.widths.length - 1])
 
 export interface ImgOptions {
+  /** The page's language, for the alt text. */
+  lang: Lang
   /** Width of the default `src`. The height follows from the photo's ratio. */
   width: number
   /** The `sizes` attribute, e.g. `(min-width: 1024px) 25vw, 50vw`. */
@@ -41,10 +44,10 @@ export interface ImgOptions {
 }
 
 export function img(photo: Photo, options: ImgOptions): string {
-  const { width, sizes, class: className = '', priority = false, decorative = false } = options
+  const { lang, width, sizes, class: className = '', priority = false, decorative = false } = options
   const height = Math.round(width / photo.ratio)
   const srcset = esc(photo.widths.map((w) => `${photo.url(w)} ${w}w`).join(', '))
   const loading = priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'
-  const alt = decorative ? '' : esc(photo.alt)
+  const alt = decorative ? '' : esc(photo.alt[lang])
   return `<img src="${esc(photo.url(width))}" srcset="${srcset}" sizes="${sizes}" width="${width}" height="${height}" alt="${alt}" class="${className}" ${loading}>`
 }

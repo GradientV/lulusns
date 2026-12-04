@@ -21,10 +21,11 @@ Thumbs.db
 *.local
 
 # Notes, research and AI agent files: kept on this computer, never pushed
+.claude/
+CLAUDE.md
+CLAUDE.local.md
 AGENTS.md
 AGENTS-TEMPLATE/
 RESEARCH.md
 /context/
 /Context/
-
-.claude

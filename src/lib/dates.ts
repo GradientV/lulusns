@@ -1,4 +1,5 @@
 import type { Weekday } from './hours.ts'
+import { LOCALES, type Lang } from './i18n.ts'
 
 /**
  * Plain "YYYY-MM-DD" dates for the booking form. They're read at noon UTC and formatted in UTC,
@@ -20,13 +21,17 @@ export function addDays(date: string, days: number): string {
 
 export const weekdayOf = (date: string) => at(date).getUTCDay() as Weekday
 
-const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options })
+/** One formatter per language. */
+function formats(options: Intl.DateTimeFormatOptions): Record<Lang, Intl.DateTimeFormat> {
+  const make = (lang: Lang) => new Intl.DateTimeFormat(LOCALES[lang], { timeZone: 'UTC', ...options })
+  return { en: make('en'), es: make('es') }
+}
 
-const long = format({ weekday: 'long', month: 'long', day: 'numeric' })
-const month = format({ month: 'long' })
+const long = formats({ weekday: 'long', month: 'long', day: 'numeric' })
+const month = formats({ month: 'long' })
 
-/** "Tuesday, December 1". */
-export const longDate = (date: string) => long.format(at(date))
+/** "Tuesday, December 1", or "martes, 1 de diciembre". */
+export const longDate = (date: string, lang: Lang) => long[lang].format(at(date))
 
-/** "December". */
-export const monthName = (date: string) => month.format(at(date))
+/** "December", or "diciembre". */
+export const monthName = (date: string, lang: Lang) => month[lang].format(at(date))

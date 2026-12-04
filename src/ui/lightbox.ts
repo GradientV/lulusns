@@ -1,14 +1,19 @@
+import type { Lang } from '../lib/i18n.ts'
+
 interface Look {
   src: string
   alt: string
 }
+
+/** "3 of 12", or "3 de 12". */
+const OF: Record<Lang, string> = { en: 'of', es: 'de' }
 
 /**
  * The photo viewer for "Our work": a full-screen <dialog> with the photo, what it is, previous and
  * next (buttons, arrow keys or a swipe), and "Book this look", which hands the description to the
  * booking form. Without JavaScript each photo is a plain link to the image.
  */
-export function initLightbox(onBook: (description: string) => void): void {
+export function initLightbox(lang: Lang, onBook: (description: string) => void): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')
   const data = document.querySelector('[data-looks]')
   if (!dialog || !data) return
@@ -32,7 +37,7 @@ export function initLightbox(onBook: (description: string) => void): void {
     image.src = look.src
     image.alt = look.alt
     caption.textContent = look.alt
-    count.textContent = `${index + 1} of ${looks.length}`
+    count.textContent = `${index + 1} ${OF[lang]} ${looks.length}`
   }
 
   image.style.transition = 'opacity 200ms ease'

@@ -8,4 +8,12 @@
     <loc>https://lulusnailsandspa.com/story</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://lulusnailsandspa.com/es</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://lulusnailsandspa.com/es/story</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

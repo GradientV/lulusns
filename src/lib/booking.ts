@@ -1,8 +1,9 @@
 import { hours } from '../data/hours.ts'
-import { durationLabel, type Service } from '../data/menu.ts'
+import type { Service } from '../data/menu.ts'
 import { site } from '../data/site.ts'
 import { addDays, longDate, weekdayOf } from './dates.ts'
-import { formatTime, type ZonedTime } from './hours.ts'
+import { atTime, type ZonedTime } from './hours.ts'
+import type { Lang } from './i18n.ts'
 
 /**
  * The booking request: which days and start times to offer, and the message the customer sends
@@ -56,25 +57,44 @@ export interface BookingRequest {
   look?: string
 }
 
-/** "$55", or "from $85" when anything in the list is priced "from". */
-export function estimate(services: readonly Service[]): string {
-  const total = services.reduce((sum, service) => sum + service.price, 0)
-  return `${services.some((service) => service.from) ? 'from ' : ''}$${total}`
-}
+/** The message's labels. A customer on the Spanish pages writes to the salon in Spanish. */
+const MESSAGE = {
+  en: {
+    hello: `Hi ${site.name}! I’d like to book an appointment.`,
+    services: 'Services',
+    day: 'Day',
+    name: 'Name',
+    phone: 'Phone',
+    with: 'With',
+    look: 'Look from your website',
+    notes: 'Notes',
+  },
+  es: {
+    hello: `¡Hola, ${site.name}! Quisiera hacer una cita.`,
+    services: 'Servicios',
+    day: 'Día',
+    name: 'Nombre',
+    phone: 'Teléfono',
+    with: 'Con',
+    look: 'Diseño de su página web',
+    notes: 'Notas',
+  },
+} satisfies Record<Lang, Record<string, string>>
 
 /** The message that goes to the salon. Plain text, one fact per line, so it reads well in WhatsApp. */
-export function bookingMessage(request: BookingRequest): string {
+export function bookingMessage(request: BookingRequest, lang: Lang): string {
   const { services, date, time, name, phone, withWhom, notes, look } = request
-  const lines = [`Hi ${site.name}! I’d like to book an appointment.`, '']
-  if (services.length) lines.push(`Services: ${services.map((service) => service.name).join(', ')}`)
-  if (date) lines.push(`Day: ${longDate(date)}${time !== undefined ? ` at ${formatTime(time).replace(' ', ' ')}` : ''}`)
-  if (name.trim()) lines.push(`Name: ${name.trim()}`)
-  if (phone.trim()) lines.push(`Phone: ${phone.trim()}`)
-  if (withWhom.trim()) lines.push(`With: ${withWhom.trim()}`)
-  if (look) lines.push(`Look from your website: ${look}`)
-  if (notes.trim()) lines.push(`Notes: ${notes.trim()}`)
-  if (services.length) lines.push('', `Estimate on the website: ${estimate(services)}, about ${durationLabel(totalMinutes(services))}`)
-  return lines.join('\n')
+  const m = MESSAGE[lang]
+  const lines = [m.hello, '']
+  if (services.length) lines.push(`${m.services}: ${services.map((service) => service.name[lang]).join(', ')}`)
+  if (date) lines.push(`${m.day}: ${longDate(date, lang)}${time !== undefined ? ` ${atTime(time, lang)}` : ''}`)
+  if (name.trim()) lines.push(`${m.name}: ${name.trim()}`)
+  if (phone.trim()) lines.push(`${m.phone}: ${phone.trim()}`)
+  if (withWhom.trim()) lines.push(`${m.with}: ${withWhom.trim()}`)
+  if (look) lines.push(`${m.look}: ${look}`)
+  if (notes.trim()) lines.push(`${m.notes}: ${notes.trim()}`)
+  // Plain spaces in place of the no-break ones in times, for apps that show them oddly.
+  return lines.join('\n').replaceAll(' ', ' ')
 }
 
 /** At least ten digits, so the salon can text back. */

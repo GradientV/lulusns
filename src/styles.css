@@ -209,16 +209,14 @@
     text-transform: uppercase;
   }
 
-  /* Prices: tabular figures, so the column lines up. */
-  .price {
-    font-variant-numeric: tabular-nums lining-nums;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
   /* "Add" on each service. Turns rose with a check once it's in the booking. */
   .add-btn {
     @apply inline-flex h-9 min-w-[5.25rem] cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-ink/30 px-3 text-[0.8rem] font-medium tracking-[0.08em] text-ink uppercase transition-colors duration-150 hover:border-ink/70;
+  }
+
+  /* Wide enough for "Agregado", so the button keeps its size when it's pressed. */
+  .add-btn:lang(es) {
+    min-width: 7.5rem;
   }
 
   .add-btn[aria-pressed="true"] {
@@ -279,6 +277,10 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     vertical-align: 0.12em;
+  }
+
+  .hours-table tr[data-today] th:lang(es)::after {
+    content: "Hoy";
   }
 
   /* Form fields. */

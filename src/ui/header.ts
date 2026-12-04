@@ -1,4 +1,4 @@
-/** The mobile menu: the toggle opens it; Escape, link clicks and growing past the lg breakpoint close it. */
+/** The menu panel (below xl): the toggle opens it; Escape, link clicks and growing past the xl breakpoint close it. */
 export function initHeader(): void {
   const header = document.querySelector<HTMLElement>('[data-header]')
   const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]')
@@ -35,7 +35,7 @@ export function initHeader(): void {
   window.addEventListener('resize', () => {
     if (isOpen()) placePanel()
   })
-  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 80rem)').addEventListener('change', (event) => {
     if (event.matches) setOpen(false)
   })
 }
