@@ -119,7 +119,7 @@ Vercel picks up `vercel.json` (build command, output folder, clean URLs so `/sto
 - [ ] **Reviews.** Get her OK on the four picks (Erica W. and Otilia on Google; Francesca C. and Celly L. on Yelp).
 - [ ] **Photos.** All are hers (her Google posts, Instagram, Facebook, and Yelp photos with her TikTok watermark or business card), but they’re re-compressed by the apps: ask for the originals, a photo of the storefront and one of the room. Check she’s happy with each, and that clients don’t mind their hands being shown.
 - [ ] **Logo.** The name is a stand-in set in Bodoni. Their logo (the hand holding a polish brush, on the sign and the card) needs the original file; it would replace the wordmark and the “L” favicon.
-- [ ] **Domain.** `lulusnailsandspa.com` (recommended), `lulusnails.nyc` and `lulusnailsandspa.nyc` were unregistered on Nov 30, 2026; `lulusnailspa.com` belongs to someone else. Register it in the salon’s name, then update `site.url`, `public/robots.txt` and `public/sitemap.xml`.
+- [x] **Domain.** `www.lulusnailsandspa.com` is the main address, and Vercel redirects the bare `lulusnailsandspa.com` to it. `site.url`, `public/robots.txt` and `public/sitemap.xml` all use the www address; change them together. Still to check: that the domain is registered in the salon’s name.
 - [ ] **Google Business Profile.** No website listed. Add the site, set the appointment link to `/#book`, and add the services.
 - [ ] **Social bios.** Instagram has no link in its bio; add the site to Instagram, TikTok and Facebook.
 - [ ] **MapQuest and OpenStreetMap** still call the shop **Tiara Nail & Spa**, with Tiara’s hours and old reviews. Claim the MapQuest listing and correct OpenStreetMap; fix Yelp’s Sunday hours.

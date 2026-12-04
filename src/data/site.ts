@@ -16,9 +16,12 @@ export const site = {
   /** Their own line: Facebook intro in English, TikTok bio in Spanish. */
   motto: 'Let your hands talk for you',
   mottoEs: 'Deja que tus manos hablen por ti',
-  // TODO: register before launch. lulusnailsandspa.com, lulusnails.nyc and lulusnailsandspa.nyc were
-  // all unregistered on Nov 30, 2026; lulusnailspa.com belongs to someone else.
-  url: 'https://lulusnailsandspa.com',
+  /**
+   * The main address. Vercel sends the bare lulusnailsandspa.com here (Settings > Domains), so the
+   * canonical tags, the link previews and the structured data all name this one. public/robots.txt
+   * and public/sitemap.xml write it out too: change all three together.
+   */
+  url: 'https://www.lulusnailsandspa.com',
   /** The business card: "20 | 23". Incorporated Aug 22, 2023, in the storefront that was Tiara Nail & Spa. */
   since: 2023,
   /** On the sign, the card, Google and Facebook. Tiara Nail & Spa had the same number, so it's treated as a landline: no texting. */
